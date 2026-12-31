@@ -1,10 +1,11 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告，集成歌词补全和双语翻译（由 Surge 模块转换）
+#!desc=会员配置、首页与播放页去广告，集成歌词补全和双语翻译，可移除底栏创建按钮（由 Surge 模块转换）
 #!author=Reukix
 #!homepage=https://github.com/Reukix/ukix
-#!version=2026.12.31.1
+#!version=2026.12.31.2
 
 [Argument]
+RemoveCreateTab = switch,true,tag=移除底栏创建按钮,desc=此开关控制是否移除底栏创建按钮，修改后重启 Spotify
 Lyrics = switch,true,tag=歌词补全,desc=启用歌词补全
 Translate = switch,true,tag=歌词翻译,desc=启用歌词翻译
 TargetLanguage = input,"zh-CN",tag=翻译目标语言,desc=默认 zh-CN
@@ -30,6 +31,7 @@ http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::4
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/wm934646/10/main/Loon/Spotify-lyrics.js, requires-body=1, binary-body-mode=1, timeout=5, tag=spotify-lyrics-metadata, argument=Lyrics={Lyrics}&Translate={Translate}&TargetLanguage={TargetLanguage}
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/wm934646/10/main/Loon/Spotify-lyrics.js, requires-body=1, binary-body-mode=1, timeout=5, tag=spotify-lyrics-playback, argument=Lyrics={Lyrics}&Translate={Translate}&TargetLanguage={TargetLanguage}
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js?v=f0de93e3f145, requires-body=1, binary-body-mode=1, timeout=5, tag=spotify-proto
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/wm934646/10/main/Loon/Spotify-tab.js, requires-body=1, binary-body-mode=1, timeout=5, tag=spotify-tab, argument=RemoveCreateTab={RemoveCreateTab}
 
 [MITM]
 hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
