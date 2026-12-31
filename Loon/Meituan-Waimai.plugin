@@ -24,6 +24,8 @@ DOMAIN, shark-mt.meituan.com, REJECT
 DOMAIN, shark-default.meituan.com, REJECT
 DOMAIN, mquic-mt.meituan.com, REJECT
 DOMAIN, mquic-default.meituan.com, REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,waimai.meituan.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
 ^http:\/\/103\.37\.155\.60\/fetch reject
